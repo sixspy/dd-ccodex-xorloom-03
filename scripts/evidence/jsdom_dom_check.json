@@ -1,0 +1,94 @@
+{
+  "engine": "jsdom",
+  "base": "http://127.0.0.1:14911",
+  "passed": 17,
+  "total": 17,
+  "results": [
+    {
+      "name": "Vue 已挂载（登录卡片为渲染态，无未编译模板残留）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "登录页标题",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "登录后导航出现四个收工页+废块匣",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "样例 hex 填入",
+      "pass": true,
+      "detail": "256"
+    },
+    {
+      "name": "标签为 LOOM-XOR-6/COMB-SHIFT-11",
+      "pass": true,
+      "detail": "LOOM-XOR-6/COMB-SHIFT-11"
+    },
+    {
+      "name": "复现报告显示正式册零增",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "报告含 xor_lane_shift",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "校验带点亮单元格数>=4",
+      "pass": true,
+      "detail": "4"
+    },
+    {
+      "name": "三面同源裁决表渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无 Vue/页面错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "迹列表有红色异或列错位芯片",
+      "pass": true,
+      "detail": "50"
+    },
+    {
+      "name": "迹详情送闸被拒并显示原因",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "正式册计数=0",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "name": "闸台账有拒写记录",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板有齐套红芯片",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板有异或列错位芯片",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板同源口径文案",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "pageErrors": []
+}

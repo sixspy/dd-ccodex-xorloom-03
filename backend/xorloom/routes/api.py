@@ -87,6 +87,16 @@ def formal_list(user=Depends(require_user)) -> list[dict[str, Any]]:
     return formal_book.list_formal_books()
 
 
+@router.get("/api/spindle/formal/count")
+def formal_count(user=Depends(require_user)) -> dict[str, Any]:
+    return {"count": formal_book.formal_count()}
+
+
+@router.get("/api/spindle/gate-decisions")
+def gate_decisions(user=Depends(require_user)) -> list[dict[str, Any]]:
+    return formal_book.list_gate_decisions()
+
+
 @router.get("/api/scrap/box")
 def scrap_list(user=Depends(require_user)) -> list[dict[str, Any]]:
     return box_service.list_scrap()
@@ -107,12 +117,23 @@ class HeatSampleBody(BaseModel):
     mem_kb: int
     threshold_kb: int = 1024
     chunk_hex: list[str] = Field(default_factory=list)
+    alignment_ok: bool | None = None
+    alignment_code: str | None = None
+    verdict_id: int | None = None
 
 
 @router.post("/api/heat/sample")
 def heat_sample(body: HeatSampleBody, user=Depends(require_user)) -> dict[str, Any]:
     chunks = [bytes.fromhex(h) for h in body.chunk_hex if h]
-    return thermal_service.sample_memory(body.loom_id, body.mem_kb, body.threshold_kb, chunks)
+    return thermal_service.sample_memory(
+        body.loom_id,
+        body.mem_kb,
+        body.threshold_kb,
+        chunks,
+        alignment_ok=body.alignment_ok,
+        alignment_code=body.alignment_code,
+        verdict_id=body.verdict_id,
+    )
 
 
 @router.get("/api/versions")

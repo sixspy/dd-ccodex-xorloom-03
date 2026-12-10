@@ -25,6 +25,7 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA busy_timeout = 8000")
     return conn
 
 
@@ -112,7 +113,49 @@ CREATE TABLE IF NOT EXISTS cut_runs (
     status TEXT NOT NULL DEFAULT 'pending',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE TABLE IF NOT EXISTS xor_lane_verdicts (
+    id INTEGER PRIMARY KEY,
+    task_id TEXT NOT NULL DEFAULT 'xorloom-03',
+    shift_loom TEXT,
+    block_no TEXT,
+    column_shift INTEGER NOT NULL DEFAULT 0,
+    aligned INTEGER NOT NULL DEFAULT 0,
+    code TEXT NOT NULL,
+    verdict_json TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS xor_gate_decisions (
+    id INTEGER PRIMARY KEY,
+    trace_id INTEGER,
+    feed_id INTEGER,
+    book_no TEXT,
+    version INTEGER,
+    decision TEXT NOT NULL,
+    reason_code TEXT,
+    verdict_id INTEGER,
+    formal_count_before INTEGER NOT NULL DEFAULT 0,
+    formal_count_after INTEGER NOT NULL DEFAULT 0,
+    detail_json TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 """
+
+# 旧库轻量迁移：温升板齐套灯增加“异或列同源裁决”列。
+_THERMAL_MIGRATION_COLUMNS = {
+    "alignment_ok": "INTEGER",
+    "alignment_code": "TEXT",
+    "verdict_id": "INTEGER",
+}
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    cols = {r["name"] for r in conn.execute("PRAGMA table_info(thermal_samples)").fetchall()}
+    for name, decl in _THERMAL_MIGRATION_COLUMNS.items():
+        if name not in cols:
+            conn.execute(f"ALTER TABLE thermal_samples ADD COLUMN {name} {decl}")
+    conn.commit()
 
 
 def init_schema(conn: sqlite3.Connection | None = None) -> None:
@@ -120,6 +163,7 @@ def init_schema(conn: sqlite3.Connection | None = None) -> None:
     c = conn or connect()
     try:
         c.executescript(SCHEMA_SQL)
+        _migrate(c)
         c.commit()
     finally:
         if own:

@@ -14,6 +14,7 @@ from xorloom.comb.constants import (
 )
 from xorloom.comb.width import WidthCursor, read_block_width_be, validate_block_width
 from xorloom.comb.xor_lane import diagnose_xor_lane, verify_record_parity
+from xorloom.comb.xor_alignment import analyze_frame
 
 
 @dataclass(slots=True)
@@ -105,9 +106,23 @@ def parse_comb_buffer(buf: bytes, endian: str = "big") -> ParseOutcome:
             out.scrap_reasons.append("invalid_tooth_magic")
             break
         if not tooth.parity_ok:
-            diag = diagnose_xor_lane(chunk)
-            out.scrap_reasons.append("xor_mismatch")
-            out.messages.append(f"xor_at_{diag.lane_index}")
+            frame_verdict = analyze_frame(
+                chunk,
+                role="tooth",
+                index=idx,
+                start=start,
+                width=header.block_width,
+            )
+            if frame_verdict.state == "shift":
+                out.scrap_reasons.append("xor_lane_shift")
+                out.messages.append(
+                    f"xor_lane_shift_at_{frame_verdict.lane_column}"
+                    f"_delta_{frame_verdict.delta}"
+                )
+            else:
+                diag = diagnose_xor_lane(chunk)
+                out.scrap_reasons.append("xor_mismatch")
+                out.messages.append(f"xor_at_{diag.lane_index}")
         if tooth.tooth_no > MAX_TOOTH_INDEX:
             out.scrap_reasons.append("tooth_oob")
         if tooth.tooth_no in seen_teeth:

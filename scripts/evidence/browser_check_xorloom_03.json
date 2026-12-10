@@ -1,0 +1,109 @@
+{
+  "base": "http://127.0.0.1:14911",
+  "assertions": [
+    {
+      "name": "登录页可见标题与默认账号提示",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "登录后出现五个导航页",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "样例 hex 已填入投喂框",
+      "pass": true,
+      "detail": "len=256"
+    },
+    {
+      "name": "标签填入 LOOM-XOR-6/COMB-SHIFT-11",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复现报告含正式册零增结论",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "报告裁决码 xor_lane_shift",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "校验带错位列红色点亮（>=4 个脉冲单元格）",
+      "pass": true,
+      "detail": "lit=4"
+    },
+    {
+      "name": "三面同源表存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "争用无双行结论",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "迹列表出现红色「异或列错位」芯片",
+      "pass": true,
+      "detail": "red_chips=50"
+    },
+    {
+      "name": "迹详情校验带点亮错位列",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "逐齿表显示 COMB-SHIFT-11 齿号 11",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "迹详情送闸显示拒绝 xor_lane_shift",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "正式册总行数为 0",
+      "pass": true,
+      "detail": "count='0'"
+    },
+    {
+      "name": "闸台账含拒写/xor_lane_shift",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板出现齐套红芯片",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板对齐裁决显示异或列错位",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "热板说明同源口径",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "page_errors": [],
+  "console_errors": [],
+  "passed": 18,
+  "total": 18,
+  "screenshots": [
+    "scripts/evidence/shots/01_login.png",
+    "scripts/evidence/shots/02_feed_logged_in.png",
+    "scripts/evidence/shots/03_feed_replay_band.png",
+    "scripts/evidence/shots/04_trace_list.png",
+    "scripts/evidence/shots/05_trace_detail_band.png",
+    "scripts/evidence/shots/06_trace_gate_rejected.png",
+    "scripts/evidence/shots/07_formal_book_zero.png",
+    "scripts/evidence/shots/08_heat_kit_red.png"
+  ]
+}

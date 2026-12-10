@@ -1,0 +1,748 @@
+{
+  "task_id": "xorloom-03",
+  "path": "A",
+  "base": "http://127.0.0.1:14911",
+  "elapsed_ms": 7071.2,
+  "scenario": {
+    "shift_loom": "LOOM-XOR-6/COMB-SHIFT-11",
+    "block_no": "COMB-SHIFT-11",
+    "column_shift": 1
+  },
+  "formal_rows_before": 0,
+  "formal_rows_after": 0,
+  "replay": {
+    "sequential_n": 60,
+    "sequential_wall_ms": 2983.1,
+    "failures": [],
+    "codes": [
+      "xor_lane_shift"
+    ],
+    "concurrent_burst_ok": 40,
+    "concurrent_burst_n": 40
+  },
+  "checks": [
+    {
+      "name": "health 200",
+      "pass": true,
+      "detail": {
+        "status": "ok",
+        "service": "xorloom",
+        "port": 14911
+      }
+    },
+    {
+      "name": "页面含可见入口「登录」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "页面含可见入口「梳状块投喂」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "页面含可见入口「切削迹预览」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "页面含可见入口「正式切削册」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "页面含可见入口「温升内存板」",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "本地 Vue 资源引用（离线可渲染）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "vendor Vue 资源可加载",
+      "pass": true,
+      "detail": "/**\n* vue v3.5.13\n* (c) 2018-present Yuxi (Evan) You and Vue"
+    },
+    {
+      "name": "loom01 登录",
+      "pass": true,
+      "detail": {
+        "token": "LQxHJ6B6kle3VNs55IgRBvkwwK7nwUP5",
+        "display_name": "主轴织工"
+      }
+    },
+    {
+      "name": "token 可用 /api/auth/me",
+      "pass": true,
+      "detail": {
+        "username": "loom01",
+        "display_name": "主轴织工"
+      }
+    },
+    {
+      "name": "cut03 sample 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "班次 LOOM-XOR-6",
+      "pass": true,
+      "detail": "LOOM-XOR-6"
+    },
+    {
+      "name": "块号 COMB-SHIFT-11",
+      "pass": true,
+      "detail": "COMB-SHIFT-11"
+    },
+    {
+      "name": "列偏移已知=1",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "错位列 46 / 锚点列 47",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "入册前行数可读取",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "投喂错位带 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "投喂解析判定失败（非假绿）",
+      "pass": true,
+      "detail": false
+    },
+    {
+      "name": "原因码含 xor_lane_shift",
+      "pass": true,
+      "detail": [
+        "xor_lane_shift",
+        "xor_lane_shift"
+      ]
+    },
+    {
+      "name": "投喂响应裁决 xor_lane_shift/未对齐",
+      "pass": true,
+      "detail": "xor_lane_shift"
+    },
+    {
+      "name": "校验带点亮列=两齿错位列(绝对78,126)",
+      "pass": true,
+      "detail": [
+        {
+          "abs_offset": 78,
+          "frame_start": 32,
+          "column": 46,
+          "canonical_column": 47,
+          "role": "tooth",
+          "frame_index": 0,
+          "state": "shift",
+          "shift_teeth": 1
+        },
+        {
+          "abs_offset": 126,
+          "frame_start": 80,
+          "column": 46,
+          "canonical_column": 47,
+          "role": "tooth",
+          "frame_index": 1,
+          "state": "shift",
+          "shift_teeth": 1
+        }
+      ]
+    },
+    {
+      "name": "预览列表存在该迹",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "切削迹预览 preview_ok=False（不画成已对齐）",
+      "pass": true,
+      "detail": false
+    },
+    {
+      "name": "预览摘要同源裁决码",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "入册闸调用 200（业务拒绝）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "闸面拒绝且原因 xor_lane_shift",
+      "pass": true,
+      "detail": {
+        "ok": false,
+        "rejected": true,
+        "status": "rejected",
+        "error": "xor_lane_shift_blocked",
+        "reason_code": "xor_lane_shift",
+        "gate_decision_id": 1,
+        "formal_count_before": 0,
+        "formal_count_after": 0,
+        "formal_delta": 0,
+        "alignment": {
+          "aligned": false,
+          "code": "xor_lane_shift",
+          "reason_codes": [
+            "xor_lane_shift"
+          ],
+          "shift_teeth": 1,
+          "direction": "inward_left",
+          "canonical_lane_column": 47,
+          "shifted_column": 46,
+          "frames": [
+            {
+              "role": "header",
+              "index": 0,
+              "start": 0,
+              "width": 32,
+              "canonical_lane": 31,
+              "lane_column": 31,
+              "expected": 33,
+              "actual": 33,
+              "canonical_ok": true,
+              "state": "aligned",
+              "delta": 0,
+              "shift_teeth": 0,
+              "candidates": [
+                31
+              ],
+              "lit_offset": null,
+              "detail": "末列校验一致"
+            },
+            {
+              "role": "tooth",
+              "index": 0,
+              "start": 32,
+              "width": 48,
+              "canonical_lane": 47,
+              "lane_column": 46,
+              "expected": 0,
+              "actual": 165,
+              "canonical_ok": false,
+              "state": "shift",
+              "delta": -1,
+              "shift_teeth": 1,
+              "candidates": [
+                46
+              ],
+              "lit_offset": 78,
+              "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+            },
+            {
+              "role": "tooth",
+              "index": 1,
+              "start": 80,
+              "width": 48,
+              "canonical_lane": 47,
+              "lane_column": 46,
+              "expected": 0,
+              "actual": 165,
+              "canonical_ok": false,
+              "state": "shift",
+              "delta": -1,
+              "shift_teeth": 1,
+              "candidates": [
+                46
+              ],
+              "lit_offset": 126,
+              "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+            }
+          ],
+          "lit_columns": [
+            {
+              "abs_offset": 78,
+              "frame_start": 32,
+              "column": 46,
+              "canonical_column": 47,
+              "role": "tooth",
+              "frame_index": 0,
+              "state": "shift",
+              "shift_teeth": 1
+            },
+            {
+              "abs_offset": 126,
+              "frame_start": 80,
+              "column": 46,
+              "canonical_column": 47,
+              "role": "tooth",
+              "frame_index": 1,
+              "state": "shift",
+              "shift_teeth": 1
+            }
+          ],
+          "source": "xor_alignment.authority.v1",
+          "task_id": "xorloom-03",
+          "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+        },
+        "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+      }
+    },
+    {
+      "name": "闸面 formal_delta=0",
+      "pass": true,
+      "detail": 0
+    },
+    {
+      "name": "甲路径正式切削册零增",
+      "pass": true,
+      "detail": "before=0 after=0"
+    },
+    {
+      "name": "正式册列表不含错位迹",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "闸决策台账有 rejected/xor_lane_shift",
+      "pass": true,
+      "detail": {
+        "id": 1,
+        "trace_id": 2,
+        "feed_id": 2,
+        "book_no": "LIVE-XOR-03-GATE",
+        "version": 2,
+        "decision": "rejected",
+        "reason_code": "xor_lane_shift",
+        "verdict_id": 1,
+        "formal_count_before": 0,
+        "formal_count_after": 0,
+        "created_at": "2026-12-09 15:01:54",
+        "detail": {
+          "alignment": {
+            "aligned": false,
+            "code": "xor_lane_shift",
+            "reason_codes": [
+              "xor_lane_shift"
+            ],
+            "shift_teeth": 1,
+            "direction": "inward_left",
+            "canonical_lane_column": 47,
+            "shifted_column": 46,
+            "frames": [
+              {
+                "role": "header",
+                "index": 0,
+                "start": 0,
+                "width": 32,
+                "canonical_lane": 31,
+                "lane_column": 31,
+                "expected": 33,
+                "actual": 33,
+                "canonical_ok": true,
+                "state": "aligned",
+                "delta": 0,
+                "shift_teeth": 0,
+                "candidates": [
+                  31
+                ],
+                "lit_offset": null,
+                "detail": "末列校验一致"
+              },
+              {
+                "role": "tooth",
+                "index": 0,
+                "start": 32,
+                "width": 48,
+                "canonical_lane": 47,
+                "lane_column": 46,
+                "expected": 0,
+                "actual": 165,
+                "canonical_ok": false,
+                "state": "shift",
+                "delta": -1,
+                "shift_teeth": 1,
+                "candidates": [
+                  46
+                ],
+                "lit_offset": 78,
+                "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+              },
+              {
+                "role": "tooth",
+                "index": 1,
+                "start": 80,
+                "width": 48,
+                "canonical_lane": 47,
+                "lane_column": 46,
+                "expected": 0,
+                "actual": 165,
+                "canonical_ok": false,
+                "state": "shift",
+                "delta": -1,
+                "shift_teeth": 1,
+                "candidates": [
+                  46
+                ],
+                "lit_offset": 126,
+                "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+              }
+            ],
+            "lit_columns": [
+              {
+                "abs_offset": 78,
+                "frame_start": 32,
+                "column": 46,
+                "canonical_column": 47,
+                "role": "tooth",
+                "frame_index": 0,
+                "state": "shift",
+                "shift_teeth": 1
+              },
+              {
+                "abs_offset": 126,
+                "frame_start": 80,
+                "column": 46,
+                "canonical_column": 47,
+                "role": "tooth",
+                "frame_index": 1,
+                "state": "shift",
+                "shift_teeth": 1
+              }
+            ],
+            "source": "xor_alignment.authority.v1",
+            "task_id": "xorloom-03",
+            "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+          },
+          "parse_ok": false,
+          "scrap_reasons": [
+            "xor_lane_shift",
+            "xor_lane_shift"
+          ],
+          "stored_preview_ok": false
+        }
+      }
+    },
+    {
+      "name": "热采样 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "内存面本身未越阈",
+      "pass": true,
+      "detail": true
+    },
+    {
+      "name": "齐套灯同源置红 kit_green=False",
+      "pass": true,
+      "detail": {
+        "id": 2,
+        "loom_id": 6,
+        "mem_kb": 768,
+        "threshold_kb": 1024,
+        "memory_ok": true,
+        "alignment_ok": false,
+        "alignment_code": "xor_lane_shift",
+        "verdict_id": 1,
+        "kit_green": false,
+        "xor_digest_hex": "434f4d4200020030000023330000000000000000000000000000000000000021544f54480006000a000f4c4f4f4d2d584f522d362d4158495300000000000000000000000000000000000000000058a5544f54480006000b000d434f4d422d53484946542d3131000000000000000000000000000000000000000000000044a5",
+        "same_source": true
+      }
+    },
+    {
+      "name": "热板对齐码同源 xor_lane_shift",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "温升内存板列表显示齐套红 + 对齐码",
+      "pass": true,
+      "detail": {
+        "id": 2,
+        "loom_id": 6,
+        "mem_kb": 768,
+        "threshold_kb": 1024,
+        "xor_digest_hex": "434f4d4200020030000023330000000000000000000000000000000000000021544f54480006000a000f4c4f4f4d2d584f522d362d4158495300000000000000000000000000000000000000000058a5544f54480006000b000d434f4d422d53484946542d3131000000000000000000000000000000000000000000000044a5",
+        "kit_green": false,
+        "alignment_ok": false,
+        "alignment_code": "xor_lane_shift",
+        "verdict_id": 1,
+        "sampled_at": "2026-12-09 15:01:54"
+      }
+    },
+    {
+      "name": "两台织机请求均 HTTP 200",
+      "pass": true,
+      "detail": [
+        {
+          "idx": 0,
+          "feed_status": 200,
+          "gate_status": 200,
+          "gate": {
+            "ok": false,
+            "rejected": true,
+            "status": "rejected",
+            "error": "xor_lane_shift_blocked",
+            "reason_code": "xor_lane_shift",
+            "gate_decision_id": 2,
+            "formal_count_before": 0,
+            "formal_count_after": 0,
+            "formal_delta": 0,
+            "alignment": {
+              "aligned": false,
+              "code": "xor_lane_shift",
+              "reason_codes": [
+                "xor_lane_shift"
+              ],
+              "shift_teeth": 1,
+              "direction": "inward_left",
+              "canonical_lane_column": 47,
+              "shifted_column": 46,
+              "frames": [
+                {
+                  "role": "header",
+                  "index": 0,
+                  "start": 0,
+                  "width": 32,
+                  "canonical_lane": 31,
+                  "lane_column": 31,
+                  "expected": 33,
+                  "actual": 33,
+                  "canonical_ok": true,
+                  "state": "aligned",
+                  "delta": 0,
+                  "shift_teeth": 0,
+                  "candidates": [
+                    31
+                  ],
+                  "lit_offset": null,
+                  "detail": "末列校验一致"
+                },
+                {
+                  "role": "tooth",
+                  "index": 0,
+                  "start": 32,
+                  "width": 48,
+                  "canonical_lane": 47,
+                  "lane_column": 46,
+                  "expected": 0,
+                  "actual": 165,
+                  "canonical_ok": false,
+                  "state": "shift",
+                  "delta": -1,
+                  "shift_teeth": 1,
+                  "candidates": [
+                    46
+                  ],
+                  "lit_offset": 78,
+                  "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+                },
+                {
+                  "role": "tooth",
+                  "index": 1,
+                  "start": 80,
+                  "width": 48,
+                  "canonical_lane": 47,
+                  "lane_column": 46,
+                  "expected": 0,
+                  "actual": 165,
+                  "canonical_ok": false,
+                  "state": "shift",
+                  "delta": -1,
+                  "shift_teeth": 1,
+                  "candidates": [
+                    46
+                  ],
+                  "lit_offset": 126,
+                  "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+                }
+              ],
+              "lit_columns": [
+                {
+                  "abs_offset": 78,
+                  "frame_start": 32,
+                  "column": 46,
+                  "canonical_column": 47,
+                  "role": "tooth",
+                  "frame_index": 0,
+                  "state": "shift",
+                  "shift_teeth": 1
+                },
+                {
+                  "abs_offset": 126,
+                  "frame_start": 80,
+                  "column": 46,
+                  "canonical_column": 47,
+                  "role": "tooth",
+                  "frame_index": 1,
+                  "state": "shift",
+                  "shift_teeth": 1
+                }
+              ],
+              "source": "xor_alignment.authority.v1",
+              "task_id": "xorloom-03",
+              "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+            },
+            "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+          },
+          "trace_id": 3
+        },
+        {
+          "idx": 1,
+          "feed_status": 200,
+          "gate_status": 200,
+          "gate": {
+            "ok": false,
+            "rejected": true,
+            "status": "rejected",
+            "error": "xor_lane_shift_blocked",
+            "reason_code": "xor_lane_shift",
+            "gate_decision_id": 3,
+            "formal_count_before": 0,
+            "formal_count_after": 0,
+            "formal_delta": 0,
+            "alignment": {
+              "aligned": false,
+              "code": "xor_lane_shift",
+              "reason_codes": [
+                "xor_lane_shift"
+              ],
+              "shift_teeth": 1,
+              "direction": "inward_left",
+              "canonical_lane_column": 47,
+              "shifted_column": 46,
+              "frames": [
+                {
+                  "role": "header",
+                  "index": 0,
+                  "start": 0,
+                  "width": 32,
+                  "canonical_lane": 31,
+                  "lane_column": 31,
+                  "expected": 33,
+                  "actual": 33,
+                  "canonical_ok": true,
+                  "state": "aligned",
+                  "delta": 0,
+                  "shift_teeth": 0,
+                  "candidates": [
+                    31
+                  ],
+                  "lit_offset": null,
+                  "detail": "末列校验一致"
+                },
+                {
+                  "role": "tooth",
+                  "index": 0,
+                  "start": 32,
+                  "width": 48,
+                  "canonical_lane": 47,
+                  "lane_column": 46,
+                  "expected": 0,
+                  "actual": 165,
+                  "canonical_ok": false,
+                  "state": "shift",
+                  "delta": -1,
+                  "shift_teeth": 1,
+                  "candidates": [
+                    46
+                  ],
+                  "lit_offset": 78,
+                  "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+                },
+                {
+                  "role": "tooth",
+                  "index": 1,
+                  "start": 80,
+                  "width": 48,
+                  "canonical_lane": 47,
+                  "lane_column": 46,
+                  "expected": 0,
+                  "actual": 165,
+                  "canonical_ok": false,
+                  "state": "shift",
+                  "delta": -1,
+                  "shift_teeth": 1,
+                  "candidates": [
+                    46
+                  ],
+                  "lit_offset": 126,
+                  "detail": "校验带整列错位：锚点列 47，实际列 46（inward_left 1 齿）"
+                }
+              ],
+              "lit_columns": [
+                {
+                  "abs_offset": 78,
+                  "frame_start": 32,
+                  "column": 46,
+                  "canonical_column": 47,
+                  "role": "tooth",
+                  "frame_index": 0,
+                  "state": "shift",
+                  "shift_teeth": 1
+                },
+                {
+                  "abs_offset": 126,
+                  "frame_start": 80,
+                  "column": 46,
+                  "canonical_column": 47,
+                  "role": "tooth",
+                  "frame_index": 1,
+                  "state": "shift",
+                  "shift_teeth": 1
+                }
+              ],
+              "source": "xor_alignment.authority.v1",
+              "task_id": "xorloom-03",
+              "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+            },
+            "message": "异或校验列错位 1 齿（inward_left）：2 帧校验带偏离末列锚点，入册闸拒写，校验带错位列点亮；预览/齐套灯必须同源标红。"
+          },
+          "trace_id": 4
+        }
+      ]
+    },
+    {
+      "name": "两台闸均拒错位带",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "争用后册里没有出现两行（计数零增）",
+      "pass": true,
+      "detail": "0 -> 0"
+    },
+    {
+      "name": "错位列墙钟重放 60 次零失败返回",
+      "pass": true,
+      "detail": "failures=[] wall=2983.1ms"
+    },
+    {
+      "name": "8 路并发重放 40 次全部零失败",
+      "pass": true,
+      "detail": "ok=40/40"
+    },
+    {
+      "name": "cut03/replay 端点 200",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "复现报告 summary 全绿口径",
+      "pass": true,
+      "detail": {
+        "formal_zero_add": true,
+        "surfaces_same_source": true,
+        "contention_no_duplicate_rows": true,
+        "replay_zero_failure": true
+      }
+    }
+  ],
+  "failures": [],
+  "passed": 42,
+  "total": 42
+}
